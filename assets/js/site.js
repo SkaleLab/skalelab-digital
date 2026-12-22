@@ -92,7 +92,7 @@
     var to = parseFloat(el.dataset.count), pre = el.dataset.prefix||"", suf = el.dataset.suffix||"", dur = 1400, t0 = performance.now();
     if (el._raf) cancelAnimationFrame(el._raf);
     (function step(t){
-      var p = Math.min((t-t0)/dur,1), e = 1 - Math.pow(1-p,3);
+      var p = Math.min(Math.max((t-t0)/dur,0),1), e = 1 - Math.pow(1-p,3);
       el.textContent = pre + Math.round(to*e) + suf;
       if (p < 1) el._raf = requestAnimationFrame(step);
     })(t0);
